@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:#050308;
+    color:#fff;
+}
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:-10;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(184,140,255,.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(139,92,246,.16),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(168,85,247,.07),
+            transparent 45%
+        ),
+        #050308;
+}
+
+/* =====================================================
+   MOVING GRID
+===================================================== */
+
+.background::before{
+    content:"";
+
+    position:absolute;
+    inset:-50%;
+
+    background-image:
+        linear-gradient(
+            rgba(184,140,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(184,140,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size:55px 55px;
+
+    transform:
+        perspective(500px)
+        rotateX(65deg)
+        translateY(120px);
+
+    animation:gridMove 14s linear infinite;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 30%,
+            black 70%,
+            transparent
+        );
+}
+
+@keyframes gridMove{
+
+    from{
+        background-position:0 0;
+    }
+
+    to{
+        background-position:0 550px;
+    }
+}
+
+/* =====================================================
+   SOFT LIGHT STREAKS
+===================================================== */
+
+.light-streak{
+    position:absolute;
+
+    width:520px;
+    height:120px;
+
+    border-radius:50%;
+
+    filter:blur(45px);
+
+    opacity:.18;
+
+    pointer-events:none;
+}
+
+.light-streak.one{
+    background:#b88cff;
+
+    left:-220px;
+    top:18%;
+
+    animation:streakOne 12s ease-in-out infinite;
+}
+
+.light-streak.two{
+    background:#8b5cf6;
+
+    right:-220px;
+    bottom:18%;
+
+    animation:streakTwo 15s ease-in-out infinite;
+}
+
+@keyframes streakOne{
+
+    0%,100%{
+        transform:
+            translateX(0)
+            translateY(0)
+            scale(.8);
+
+        opacity:.08;
+    }
+
+    50%{
+        transform:
+            translateX(430px)
+            translateY(70px)
+            scale(1.15);
+
+        opacity:.24;
+    }
+}
+
+@keyframes streakTwo{
+
+    0%,100%{
+        transform:
+            translateX(0)
+            translateY(0)
+            scale(.8);
+
+        opacity:.08;
+    }
+
+    50%{
+        transform:
+            translateX(-430px)
+            translateY(-70px)
+            scale(1.15);
+
+        opacity:.23;
+    }
+}
+
+/* =====================================================
+   ORBS
+===================================================== */
+
+.orb{
+    position:absolute;
+
+    width:360px;
+    height:360px;
+
+    border-radius:50%;
+
+    filter:blur(95px);
+
+    opacity:.35;
+
+    animation:
+        float 9s ease-in-out infinite alternate,
+        orbPulse 5s ease-in-out infinite;
+}
+
+.orb.one{
+    background:#b88cff;
+
+    top:-120px;
+    left:-120px;
+}
+
+.orb.two{
+    background:#7c3aed;
+
+    right:-130px;
+    bottom:-130px;
+
+    animation-delay:2s;
+}
+
+.orb.three{
+    width:230px;
+    height:230px;
+
+    background:#a855f7;
+
+    left:43%;
+    top:45%;
+
+    animation-delay:4s;
+}
+
+@keyframes float{
+
+    from{
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    to{
+        transform:
+            translate(80px,-55px)
+            scale(1.18);
+    }
+}
+
+@keyframes orbPulse{
+
+    0%,100%{
+        opacity:.22;
+    }
+
+    50%{
+        opacity:.40;
+    }
+}
+
+/* =====================================================
+   PARTICLES
+===================================================== */
+
+.particles{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+}
+
+.particle{
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    border-radius:50%;
+
+    background:#c4a1ff;
+
+    box-shadow:
+        0 0 8px #b88cff,
+        0 0 18px rgba(184,140,255,.7);
+
+    animation:rise linear infinite;
+
+    opacity:.7;
+}
+
+.particle:nth-child(3n){
+    background:#8b5cf6;
+
+    box-shadow:
+        0 0 8px #8b5cf6,
+        0 0 18px rgba(139,92,246,.7);
+}
+
+.particle:nth-child(4n){
+    width:2px;
+    height:2px;
+}
+
+@keyframes rise{
+
+    from{
+        transform:
+            translateY(110vh)
+            translateX(0)
+            scale(.5);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    50%{
+        transform:
+            translateY(50vh)
+            translateX(35px)
+            scale(1);
+    }
+
+    85%{
+        opacity:.8;
+    }
+
+    to{
+        transform:
+            translateY(-10vh)
+            translateX(-35px)
+            scale(.3);
+
+        opacity:0;
+    }
+}
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card{
+    width:min(92%,480px);
+
+    padding:35px;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,10,24,.86),
+            rgba(5,3,10,.80)
+        );
+
+    border:1px solid rgba(184,140,255,.24);
+
+    backdrop-filter:blur(28px);
+    -webkit-backdrop-filter:blur(28px);
+
+    box-shadow:
+        0 0 45px rgba(139,92,246,.14),
+        0 25px 80px rgba(0,0,0,.55),
+        inset 0 0 35px rgba(255,255,255,.015);
+
+    position:relative;
+
+    animation:
+        cardIn .9s cubic-bezier(.2,.8,.2,1),
+        cardFloat 6s ease-in-out 1s infinite;
+}
+
+@keyframes cardIn{
+
+    from{
+        opacity:0;
+
+        transform:
+            translateY(50px)
+            scale(.92);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+@keyframes cardFloat{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+/* =====================================================
+   CARD LIGHT BORDER
+===================================================== */
+
+.card::before{
+    content:"";
+
+    position:absolute;
+
+    inset:-1px;
+
+    border-radius:25px;
+
+    padding:1px;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 10%,
+            rgba(196,161,255,.85) 30%,
+            transparent 45%,
+            transparent 60%,
+            rgba(139,92,246,.8) 75%,
+            transparent 90%
+        );
+
+    background-size:250% 250%;
+
+    animation:borderMove 5s linear infinite;
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+
+    pointer-events:none;
+}
+
+@keyframes borderMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* =====================================================
+   TOP LIGHT
+===================================================== */
+
+.card::after{
+    content:"";
+
+    position:absolute;
+
+    width:45%;
+    height:2px;
+
+    left:27%;
+    top:-1px;
+
+    border-radius:50%;
+
+    background:#c4a1ff;
+
+    box-shadow:
+        0 0 10px #b88cff,
+        0 0 25px #a855f7,
+        0 0 45px rgba(168,85,247,.7);
+
+    animation:topLight 3s ease-in-out infinite;
+
+    pointer-events:none;
+}
+
+@keyframes topLight{
+
+    0%,100%{
+        opacity:.25;
+        transform:scaleX(.5);
+    }
+
+    50%{
+        opacity:1;
+        transform:scaleX(1);
+    }
+}
+
+/* =====================================================
+   ICON
+===================================================== */
+
+.icon{
+    width:75px;
+    height:75px;
+
+    margin:0 auto 20px;
+
+    border-radius:22px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:35px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #c4a1ff,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 0 25px rgba(184,140,255,.45),
+        0 0 60px rgba(139,92,246,.18),
+        inset 0 0 20px rgba(255,255,255,.2);
+
+    animation:
+        iconPulse 2.5s infinite,
+        iconFloat 4s ease-in-out infinite;
+}
+
+@keyframes iconPulse{
+
+    0%,100%{
+        box-shadow:
+            0 0 25px rgba(184,140,255,.4),
+            0 0 50px rgba(139,92,246,.1);
+    }
+
+    50%{
+        box-shadow:
+            0 0 45px rgba(184,140,255,.75),
+            0 0 80px rgba(139,92,246,.25);
+    }
+}
+
+@keyframes iconFloat{
+
+    0%,100%{
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50%{
+        transform:
+            translateY(-4px)
+            rotate(1deg);
+    }
+}
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+h1{
+    text-align:center;
+
+    font-size:30px;
+
+    margin-bottom:8px;
+
+    letter-spacing:.5px;
+
+    text-shadow:
+        0 0 15px rgba(196,161,255,.15);
+}
+
+.subtitle{
+    text-align:center;
+
+    color:#a99fb8;
+
+    font-size:14px;
+
+    margin-bottom:25px;
+}
+
+/* =====================================================
+   KEY LABEL
+===================================================== */
+
+.key-label{
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    margin:0 0 9px 4px;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:1.2px;
+
+    text-transform:uppercase;
+
+    color:#bca0ff;
+
+    text-shadow:
+        0 0 8px rgba(188,160,255,.5);
+
+    animation:labelGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes labelGlow{
+
+    0%,100%{
+        opacity:.75;
+    }
+
+    50%{
+        opacity:1;
+
+        text-shadow:
+            0 0 8px rgba(188,160,255,.6),
+            0 0 18px rgba(188,160,255,.2);
+    }
+}
+
+.key-label .dot{
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#bca0ff;
+
+    box-shadow:
+        0 0 7px #bca0ff,
+        0 0 14px rgba(188,160,255,.6);
+
+    animation:purplePulse 1.8s infinite;
+}
+
+@keyframes purplePulse{
+
+    0%,100%{
+        opacity:.55;
+        transform:scale(.85);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.2);
+    }
+}
+
+/* =====================================================
+   KEY BOX
+===================================================== */
+
+.key-box{
+    position:relative;
+
+    margin-bottom:18px;
+
+    padding:3px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(184,140,255,.3),
+            rgba(124,58,237,.2),
+            rgba(168,85,247,.2)
+        );
+
+    box-shadow:
+        0 0 25px rgba(139,92,246,.08);
+
+    animation:keyBoxPulse 4s ease-in-out infinite;
+}
+
+@keyframes keyBoxPulse{
+
+    0%,100%{
+        box-shadow:
+            0 0 18px rgba(139,92,246,.06);
+    }
+
+    50%{
+        box-shadow:
+            0 0 30px rgba(184,140,255,.17);
+    }
+}
+
+.key-box::before{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(196,161,255,.3),
+            transparent
+        );
+
+    background-size:200% 100%;
+
+    animation:keyShine 3.5s linear infinite;
+
+    pointer-events:none;
+}
+
+@keyframes keyShine{
+
+    0%{
+        background-position:-200% 0;
+    }
+
+    100%{
+        background-position:200% 0;
+    }
+}
+
+/* =====================================================
+   KEY INPUT
+===================================================== */
+
+.key-input{
+    width:100%;
+
+    height:58px;
+
+    padding:0 65px 0 20px;
+
+    border-radius:15px;
+
+    outline:none;
+
+    border:1px solid rgba(255,255,255,.06);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(9,6,15,.98),
+            rgba(4,3,8,.98)
+        );
+
+    color:#eee5ff;
+
+    font-size:18px;
+
+    letter-spacing:6px;
+
+    text-shadow:
+        0 0 8px rgba(196,161,255,.65),
+        0 0 18px rgba(168,85,247,.25);
+
+    transition:.3s;
+
+    position:relative;
+
+    z-index:1;
+}
+
+.key-input:hover{
+
+    border-color:
+        rgba(184,140,255,.4);
+
+    box-shadow:
+        inset 0 0 25px rgba(184,140,255,.05),
+        0 0 22px rgba(139,92,246,.1);
+}
+
+.key-input:focus{
+
+    border-color:#b88cff;
+
+    box-shadow:
+        0 0 25px rgba(184,140,255,.2),
+        inset 0 0 20px rgba(184,140,255,.04);
+}
+
+/* =====================================================
+   COPY MINI
+===================================================== */
+
+.copy-mini{
+    position:absolute;
+
+    right:8px;
+    top:8px;
+
+    width:42px;
+    height:42px;
+
+    border:1px solid rgba(184,140,255,.18);
+
+    border-radius:11px;
+
+    cursor:pointer;
+
+    color:#dfd0ff;
+
+    background:
+        rgba(184,140,255,.08);
+
+    transition:.25s;
+
+    z-index:2;
+
+    overflow:hidden;
+}
+
+.copy-mini::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    left:-100%;
+    top:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.3),
+            transparent
+        );
+
+    transform:skewX(-20deg);
+
+    transition:.5s;
+}
+
+.copy-mini:hover::before{
+    left:120%;
+}
+
+.copy-mini:hover{
+
+    background:#b88cff;
+
+    color:#12091d;
+
+    transform:
+        scale(1.07)
+        rotate(2deg);
+
+    box-shadow:
+        0 0 18px rgba(184,140,255,.5);
+}
+
+.copy-mini:active{
+    transform:scale(.9);
+}
+
+/* =====================================================
+   COPY BUTTON
+===================================================== */
+
+.copy-btn{
+    width:100%;
+
+    height:58px;
+
+    border:0;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    letter-spacing:.3px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #c4a1ff,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 10px 30px rgba(139,92,246,.25);
+
+    transition:.3s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.copy-btn::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.42),
+            transparent
+        );
+
+    transform:skewX(-20deg);
+
+    animation:shine 3s infinite;
+}
+
+@keyframes shine{
+
+    0%{
+        left:-100%;
+    }
+
+    45%,100%{
+        left:150%;
+    }
+}
+
+.copy-btn:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.01);
+
+    box-shadow:
+        0 15px 45px rgba(139,92,246,.45),
+        0 0 25px rgba(184,140,255,.18);
+}
+
+.copy-btn:active{
+    transform:scale(.96);
+}
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status{
+
+    text-align:center;
+
+    min-height:22px;
+
+    margin-top:16px;
+
+    font-size:13px;
+
+    color:#8f879b;
+
+    transition:.3s;
+}
+
+.status.success{
+
+    color:#cdb5ff;
+
+    text-shadow:
+        0 0 12px rgba(205,181,255,.5),
+        0 0 25px rgba(184,140,255,.15);
+
+    animation:successPop .4s ease;
+}
+
+@keyframes successPop{
+
+    0%{
+        opacity:0;
+        transform:translateY(5px);
+    }
+
+    100%{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer{
+
+    text-align:center;
+
+    margin-top:22px;
+
+    font-size:11px;
+
+    color:#6e6579;
+
+    opacity:.8;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:500px){
+
+    .card{
+        padding:27px 20px;
+    }
+
+    h1{
+        font-size:25px;
+    }
+
+    .key-input{
+        font-size:16px;
+        letter-spacing:5px;
+    }
+
+    .light-streak{
+        width:350px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="orb one"></div>
+
+    <div class="orb two"></div>
+
+    <div class="orb three"></div>
+
+    <div class="light-streak one"></div>
+
+    <div class="light-streak two"></div>
+
+    <div class="particles">
+
+        <span class="particle"
+              style="left:4%;animation-duration:7s">
+        </span>
+
+        <span class="particle"
+              style="left:10%;animation-duration:10s;animation-delay:2s">
+        </span>
+
+        <span class="particle"
+              style="left:17%;animation-duration:8s;animation-delay:1s">
+        </span>
+
+        <span class="particle"
+              style="left:24%;animation-duration:12s;animation-delay:4s">
+        </span>
+
+        <span class="particle"
+              style="left:31%;animation-duration:9s;animation-delay:2s">
+        </span>
+
+        <span class="particle"
+              style="left:39%;animation-duration:11s;animation-delay:5s">
+        </span>
+
+        <span class="particle"
+              style="left:47%;animation-duration:8s;animation-delay:3s">
+        </span>
+
+        <span class="particle"
+              style="left:55%;animation-duration:13s">
+        </span>
+
+        <span class="particle"
+              style="left:63%;animation-duration:9s;animation-delay:2s">
+        </span>
+
+        <span class="particle"
+              style="left:71%;animation-duration:11s;animation-delay:4s">
+        </span>
+
+        <span class="particle"
+              style="left:79%;animation-duration:8s;animation-delay:1s">
+        </span>
+
+        <span class="particle"
+              style="left:87%;animation-duration:12s;animation-delay:3s">
+        </span>
+
+        <span class="particle"
+              style="left:95%;animation-duration:10s;animation-delay:5s">
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN CARD
+===================================================== -->
+
+<div class="card">
+
+    <div class="icon">
+        🔑
+    </div>
+
+    <h1>
+        KEY SYSTEM
+    </h1>
+
+    <p class="subtitle">
+        Your key has been generated successfully
+    </p>
+
+    <div class="key-label">
+
+        <span class="dot"></span>
+
+        <span>
+            Key System
+        </span>
+
+    </div>
+
+    <div class="key-box">
+
+        <input
+            id="keyInput"
+            class="key-input"
+            type="password"
+            value="DigCleanDeltaHubCyperPhunkPhisibgHsojw"
+            readonly
+        >
+
+        <button
+            class="copy-mini"
+            onclick="copyKey()"
+            title="Copy Key"
+        >
+            📋
+        </button>
+
+    </div>
+
+    <button
+        class="copy-btn"
+        onclick="copyKey()"
+    >
+        COPY KEY
+    </button>
+
+    <div
+        id="status"
+        class="status"
+    >
+        Click the button to copy your key
+    </div>
+
+    <div class="footer">
+        © 2026 • Key System
+    </div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   COPY KEY
+===================================================== */
+
+function copyKey(){
+
+    const key =
+        document.getElementById("keyInput").value;
+
+    const status =
+        document.getElementById("status");
+
+
+    navigator.clipboard.writeText(key)
+
+    .then(() => {
+
+        status.textContent =
+            "✓ Key copied successfully!";
+
+        status.classList.add("success");
+
+
+        setTimeout(() => {
+
+            status.textContent =
+                "Click the button to copy your key";
+
+            status.classList.remove("success");
+
+        },3000);
+
+    })
+
+    .catch(() => {
+
+        const input =
+            document.getElementById("keyInput");
+
+
+        input.type = "text";
+
+        input.select();
+
+
+        document.execCommand("copy");
+
+
+        input.type = "password";
+
+
+        status.textContent =
+            "✓ Key copied successfully!";
+
+        status.classList.add("success");
+
+
+        setTimeout(() => {
+
+            status.textContent =
+                "Click the button to copy your key";
+
+            status.classList.remove("success");
+
+        },3000);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
